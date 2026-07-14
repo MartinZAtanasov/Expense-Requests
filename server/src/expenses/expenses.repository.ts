@@ -50,6 +50,26 @@ class ExpensesRepository {
     this.expenses.push(newExpense);
     return newExpense;
   }
+
+  public updateExpense({
+    id,
+    expenseValues,
+    userId,
+  }: {
+    id: string;
+    expenseValues: Expense["values"];
+    userId: string;
+  }) {
+    const expense = this.expenses.find((expense) => expense.id === id);
+    if (!expense) return null;
+    expense.values = expenseValues;
+    expense.events.push({
+      actorId: userId,
+      at: new Date().toISOString(),
+      type: "updated",
+    });
+    return expense;
+  }
 }
 
 export const expensesRepository = new ExpensesRepository();

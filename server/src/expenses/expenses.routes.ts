@@ -84,4 +84,45 @@ router.post("/", (req, res) => {
   }
 });
 
+router.post("/:id", (req, res) => {
+  try {
+    const userId = req.headers["x-user-id"];
+
+    if (!userId || typeof userId !== "string") {
+      return res
+        .status(400)
+        .json({ error: "Bad Request", message: "User required" });
+    }
+
+    const id = req.params.id;
+
+    // TODO: Sanitize the input / strip unwanted properties
+    const expenseValues: Expense["values"] = req.body;
+    if (!expenseValues) {
+      return res
+        .status(400)
+        .json({ error: "Bad Request", message: "Input required" });
+    }
+
+    const expense = expensesRepository.updateExpense({
+      id,
+      expenseValues,
+      userId,
+    });
+
+    if (!expense) {
+      return res
+        .status(400)
+        .json({ error: "Bad Request", message: "Expense not found" });
+    }
+
+    return res.json(expense);
+  } catch (error) {
+    return res.status(500).json({
+      error: "Internal Server Error",
+      message: "Failed to fetch expense",
+    });
+  }
+});
+
 export const expensesRouter = router;

@@ -1,5 +1,5 @@
 interface ExpenseEvent {
-  type: "created" | "submitted" | "approved" | "rejected";
+  type: "created" | "updated" | "submitted" | "approved" | "rejected";
   at: string;
   actorId: string;
   approverId?: string;
