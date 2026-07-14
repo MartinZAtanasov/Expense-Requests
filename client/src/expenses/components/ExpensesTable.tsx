@@ -9,12 +9,15 @@ import {
 } from "@mui/material";
 import { formatMoney } from "../../shared/money";
 import { Expense } from "../types";
+import { useNavigate } from "react-router";
 
 interface Props {
   expenses: Expense[];
 }
 
 export const ExpensesTable = ({ expenses }: Props) => {
+  const navigate = useNavigate();
+
   return (
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 650 }} size="small">
@@ -38,8 +41,13 @@ export const ExpensesTable = ({ expenses }: Props) => {
         <TableBody>
           {expenses.map((expense) => (
             <TableRow
+              hover
               key={expense.id}
-              sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              sx={{
+                "&:last-child td, &:last-child th": { border: 0 },
+                cursor: "pointer",
+              }}
+              onClick={() => navigate("/expenses/" + expense.id)}
             >
               <TableCell component="th" scope="row">
                 {expense.id}
