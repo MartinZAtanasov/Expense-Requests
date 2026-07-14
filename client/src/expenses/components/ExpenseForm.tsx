@@ -16,12 +16,14 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { ExpenseValues } from "../types";
 import { CLIENTS, EXPENSE_TYPES, HIGH_AMOUNT_THRESHOLD } from "../constants";
 
-export const ExpenseForm = () => {
+interface Props {
+  onSubmit: SubmitHandler<ExpenseValues>;
+}
+
+export const ExpenseForm = ({ onSubmit }: Props) => {
   const { register, handleSubmit, watch } = useForm<ExpenseValues>({
     shouldUnregister: true,
   });
-
-  const onSubmit: SubmitHandler<ExpenseValues> = (data) => console.log(data);
 
   const { expenseType = "", billable, amountCents = 0 } = watch();
 

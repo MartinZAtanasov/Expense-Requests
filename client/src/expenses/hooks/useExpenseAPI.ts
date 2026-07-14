@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Expense } from "../types";
+import { Expense, ExpenseValues } from "../types";
 import { API_BASE_PATH } from "../../shared/constants";
 import { fetcherAPI } from "../../shared/fetcherAPI";
 import { useParams } from "react-router";
+import { useUsersContext } from "../../users/hooks/useUsersContext";
 
 export const useExpenseAPI = () => {
   const { id } = useParams<{ id: string }>();
+
+  const { user } = useUsersContext();
 
   const [expense, setExpense] = useState<Expense>();
   const [loading, setLoading] = useState(false);
@@ -37,7 +40,7 @@ export const useExpenseAPI = () => {
         return;
       }
 
-      console.error("Error fetching expenses:", err.message);
+      console.error("Error fetching expenses: ", err.message);
     } finally {
       setLoading(false);
       if (abortControllerRef.current === abortController) {
@@ -57,5 +60,23 @@ export const useExpenseAPI = () => {
     };
   }, [fetchExpense]);
 
-  return { expense, loading, fetchExpense };
+  const createExpense = async (expenseValues: ExpenseValues) => {
+    try {
+      await fetcherAPI(`${API_BASE_PATH}/expenses`, {
+        method: "POST",
+        body: JSON.stringify(expenseValues),
+        headers: {
+          "x-user-id": user?.id || "",
+          "Content-Type": "application/json",
+        },
+      });
+    } catch (err) {
+      console.error(
+        "Error creating expense: ",
+        err instanceof Error ? err.message : "Something went wrong",
+      );
+    }
+  };
+
+  return { expense, loading, fetchExpense, createExpense };
 };

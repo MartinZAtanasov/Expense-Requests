@@ -1,7 +1,10 @@
 import { Card, CardContent, Typography } from "@mui/material";
 import { ExpenseForm } from "../components/ExpenseForm";
+import { useExpenseAPI } from "../hooks/useExpenseAPI";
 
 export const CreateExpensePage = () => {
+  const { createExpense } = useExpenseAPI();
+
   return (
     <Card>
       <CardContent>
@@ -12,7 +15,7 @@ export const CreateExpensePage = () => {
           Create expense
         </Typography>
 
-        <ExpenseForm />
+        <ExpenseForm onSubmit={(values) => createExpense(values)} />
       </CardContent>
     </Card>
   );

@@ -5,7 +5,7 @@ import { UsersPage } from "./users/pages/UsersPage";
 import { ExpensesPage } from "./expenses/pages/ExpensesPage";
 import { UsersContextProvider } from "./users/context/UsersContext";
 import { ExpensePage } from "./expenses/pages/ExpensePage";
-import { CreateExpensePage } from "./expenses/pages/ExpenseFormPage";
+import { CreateExpensePage } from "./expenses/pages/CreateExpensePage";
 
 function App() {
   return (

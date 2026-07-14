@@ -63,7 +63,6 @@ router.post("/", (req, res) => {
 
     // TODO: Sanitize the input / strip unwanted properties
     const expenseValues: Expense["values"] = req.body;
-    console.log({ expenseValues });
 
     if (!expenseValues) {
       return res
