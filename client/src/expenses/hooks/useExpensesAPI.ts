@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Expense, UseExpensesAPIProps } from "../types";
 import { API_BASE_PATH } from "../../shared/constants";
 import { fetcherAPI } from "../../shared/fetcherAPI";
-import { useUsersContext } from "../../users/context/UsersContext";
+import { useUsersContext } from "../../users/hooks/useUsersContext";
 
 export const useExpensesAPI = ({ filter }: UseExpensesAPIProps) => {
   const { user } = useUsersContext();

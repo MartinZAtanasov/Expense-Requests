@@ -11,10 +11,10 @@ import {
   ListItemText,
   Typography,
 } from "@mui/material";
-import { useUsersContext } from "../context/UsersContext";
 import { Fragment } from "react/jsx-runtime";
 import { User } from "../types";
 import { useNavigate } from "react-router";
+import { useUsersContext } from "../hooks/useUsersContext";
 
 export const UsersPage = () => {
   const navigate = useNavigate();
