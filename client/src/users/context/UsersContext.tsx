@@ -14,7 +14,7 @@ const LS_CACHE_KEY = "SELECTED_USER" as const;
 export const UsersContextProvider = ({ children }: PropsWithChildren) => {
   const cachedSelectedUser = localStorage.getItem(LS_CACHE_KEY);
 
-  const { loading, users } = useUsersAPI({ skip: Boolean(cachedSelectedUser) });
+  const { loading, users } = useUsersAPI();
   const [user, setUser] = useState<UsersContextInterface["user"]>(
     cachedSelectedUser ? JSON.parse(cachedSelectedUser) : undefined,
   );

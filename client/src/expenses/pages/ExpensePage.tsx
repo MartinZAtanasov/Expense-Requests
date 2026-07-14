@@ -1,11 +1,14 @@
 import { Card, CardContent, CircularProgress, Typography } from "@mui/material";
 import { useExpenseAPI } from "../hooks/useExpenseAPI";
 import { ExpenseForm } from "../components/ExpenseForm";
+import { useNavigate } from "react-router";
 
 export const ExpensePage = () => {
-  const { expense, loading, updateExpense } = useExpenseAPI();
+  const { expense, loadingExpense, updateExpense } = useExpenseAPI();
+  const navigate = useNavigate();
 
-  if (loading) return <CircularProgress />;
+  if (loadingExpense) return <CircularProgress />;
+  if (!expense) return <Typography>No expense found</Typography>;
 
   return (
     <Card>
@@ -19,7 +22,9 @@ export const ExpensePage = () => {
 
         <ExpenseForm
           initialValues={expense?.values}
-          onSubmit={(values) => updateExpense(values)}
+          onSubmit={(values) =>
+            updateExpense(values).then(() => navigate("/expenses"))
+          }
         />
       </CardContent>
     </Card>
