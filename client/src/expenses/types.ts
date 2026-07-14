@@ -5,13 +5,14 @@ interface ExpenseEvent {
   approverId?: string;
 }
 
-interface ExpenseValues {
+export interface ExpenseValues {
   expenseType: "Travel" | "Meal" | "Software" | "Office" | "Other";
   amountCents: number;
   description: string;
   billable: boolean;
   client?: string;
   additionalJustification?: string;
+  otherReason?: string;
 }
 
 export interface Expense {
