@@ -9,8 +9,11 @@ export const BaseLayout = () => (
       display: "flex",
       justifyContent: "center",
       alignItems: "center",
+      background: "#fafafa",
     }}
   >
-    <Outlet />
+    <Box sx={{ minWidth: 360 }}>
+      <Outlet />
+    </Box>
   </Box>
 );
