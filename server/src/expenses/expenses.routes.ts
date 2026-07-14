@@ -1,5 +1,6 @@
 import express from "express";
 import { expensesRepository } from "./expenses.repository";
+import { Expense } from "./expenses.types";
 
 const router = express.Router();
 
@@ -45,7 +46,41 @@ router.get("/:id", (req, res) => {
   } catch (error) {
     return res.status(500).json({
       error: "Internal Server Error",
-      message: "Failed to fetch expenses",
+      message: "Failed to fetch expense",
+    });
+  }
+});
+
+router.post("/", (req, res) => {
+  try {
+    const userId = req.headers["x-user-id"];
+
+    if (!userId || typeof userId !== "string") {
+      return res
+        .status(400)
+        .json({ error: "Bad Request", message: "User required" });
+    }
+
+    // TODO: Sanitize the input / strip unwanted properties
+    const expenseValues: Expense["values"] = req.body;
+    console.log({ expenseValues });
+
+    if (!expenseValues) {
+      return res
+        .status(400)
+        .json({ error: "Bad Request", message: "Input required" });
+    }
+
+    const newExpense = expensesRepository.createExpense({
+      expenseValues,
+      userId,
+    });
+
+    return res.json(newExpense);
+  } catch (error) {
+    return res.status(500).json({
+      error: "Internal Server Error",
+      message: "Failed to create expense",
     });
   }
 });
