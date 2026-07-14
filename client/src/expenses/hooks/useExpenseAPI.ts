@@ -78,5 +78,25 @@ export const useExpenseAPI = () => {
     }
   };
 
-  return { expense, loading, fetchExpense, createExpense };
+  const updateExpense = async (expenseValues: ExpenseValues) => {
+    if (!id) return;
+
+    try {
+      await fetcherAPI(`${API_BASE_PATH}/expenses/${id}`, {
+        method: "POST",
+        body: JSON.stringify(expenseValues),
+        headers: {
+          "x-user-id": user?.id || "",
+          "Content-Type": "application/json",
+        },
+      });
+    } catch (err) {
+      console.error(
+        "Error updating expense: ",
+        err instanceof Error ? err.message : "Something went wrong",
+      );
+    }
+  };
+
+  return { expense, loading, fetchExpense, createExpense, updateExpense };
 };

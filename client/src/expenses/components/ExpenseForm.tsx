@@ -18,11 +18,13 @@ import { CLIENTS, EXPENSE_TYPES, HIGH_AMOUNT_THRESHOLD } from "../constants";
 
 interface Props {
   onSubmit: SubmitHandler<ExpenseValues>;
+  initialValues?: ExpenseValues;
 }
 
-export const ExpenseForm = ({ onSubmit }: Props) => {
+export const ExpenseForm = ({ onSubmit, initialValues }: Props) => {
   const { register, handleSubmit, watch } = useForm<ExpenseValues>({
     shouldUnregister: true,
+    defaultValues: initialValues,
   });
 
   const { expenseType = "", billable, amountCents = 0 } = watch();
@@ -108,7 +110,7 @@ export const ExpenseForm = ({ onSubmit }: Props) => {
         />
       )}
 
-      <Button type="submit">Create</Button>
+      <Button type="submit">{initialValues ? "Update" : "Create"}</Button>
     </Box>
   );
 };

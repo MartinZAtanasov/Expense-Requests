@@ -1,10 +1,27 @@
-import { Box, CircularProgress } from "@mui/material";
+import { Card, CardContent, CircularProgress, Typography } from "@mui/material";
 import { useExpenseAPI } from "../hooks/useExpenseAPI";
+import { ExpenseForm } from "../components/ExpenseForm";
 
 export const ExpensePage = () => {
-  const { expense, loading } = useExpenseAPI();
+  const { expense, loading, updateExpense } = useExpenseAPI();
 
   if (loading) return <CircularProgress />;
 
-  return <Box>Expense {expense?.id}</Box>;
+  return (
+    <Card>
+      <CardContent>
+        <Typography
+          sx={{ mb: 5, display: "inline-block", mx: "auto" }}
+          variant="overline"
+        >
+          Update expense
+        </Typography>
+
+        <ExpenseForm
+          initialValues={expense?.values}
+          onSubmit={(values) => updateExpense(values)}
+        />
+      </CardContent>
+    </Card>
+  );
 };
