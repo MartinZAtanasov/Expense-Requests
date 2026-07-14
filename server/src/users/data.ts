@@ -1,4 +1,4 @@
-import { User } from "./users.types";
+import { User } from "./users.model";
 
 export const INITIAL_USERS: User[] = [
   {

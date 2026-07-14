@@ -1,0 +1,64 @@
+import z from "zod";
+
+export const expenseValuesBaseSchema = z.object({
+  expenseType: z.preprocess(
+    (value) => value || undefined,
+    z.enum(["Travel", "Meal", "Software", "Office", "Other"]).optional(),
+  ),
+  amountCents: z.preprocess((value) => {
+    if (typeof value !== "number") return 0;
+    if (value < 0) return 0;
+    return value;
+  }, z.number().int().min(0, "Should be positive number").optional()),
+  description: z.string().optional(),
+  billable: z.boolean().optional(),
+  client: z.string().optional(),
+  additionalJustification: z.string().optional(),
+});
+
+export const expenseValuesSubmitSchema = expenseValuesBaseSchema
+  .required({ expenseType: true, amountCents: true, description: true })
+  .extend({ billable: z.boolean().default(false) })
+  .superRefine((data, ctx) => {
+    if (data.billable && !data.client) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["client"],
+        message: "Client is required when billable is checked",
+      });
+    }
+
+    if (data.expenseType === "Other" && !data.additionalJustification) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["additionalJustification"],
+        message: "Additional justification required for 'Other' expense type",
+      });
+    }
+
+    if (
+      data.amountCents &&
+      data.amountCents >= 100000 &&
+      !data.additionalJustification
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["additionalJustification"],
+        message: "Additional justification required for amounts $1,000 or more",
+      });
+    }
+  });
+
+interface ExpenseEvent {
+  type: "created" | "updated" | "submitted" | "approved" | "rejected";
+  at: string;
+  actorId: string;
+  approverId?: string;
+}
+
+export interface Expense {
+  id: string;
+  requesterId: string;
+  values: z.infer<typeof expenseValuesBaseSchema>;
+  events: ExpenseEvent[];
+}

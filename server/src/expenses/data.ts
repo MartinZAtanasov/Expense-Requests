@@ -1,4 +1,4 @@
-import { Expense } from "./expenses.types";
+import { Expense } from "./expenses.model";
 
 export const INITIAL_EXPENSES: Expense[] = [
   {

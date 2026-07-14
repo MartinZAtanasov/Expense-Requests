@@ -1,5 +1,5 @@
 import { INITIAL_EXPENSES } from "./data";
-import { Expense } from "./expenses.types";
+import { Expense } from "./expenses.model";
 
 class ExpensesRepository {
   private expenses: Expense[] = [];
