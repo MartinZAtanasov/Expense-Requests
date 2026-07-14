@@ -1,11 +1,6 @@
-import {
-  createContext,
-  PropsWithChildren,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, PropsWithChildren, useContext, useState } from "react";
 import { User, UsersContextInterface } from "../types";
+import { useUsersAPI } from "../hooks/useUsersAPI";
 
 export const UsersContext = createContext<UsersContextInterface>({
   loading: true,
@@ -17,17 +12,8 @@ export const UsersContext = createContext<UsersContextInterface>({
 export const useUsersContext = () => useContext(UsersContext);
 
 export const UsersContextProvider = ({ children }: PropsWithChildren) => {
+  const { loading, users } = useUsersAPI({ skip: false });
   const [user, setUser] = useState<UsersContextInterface["user"]>();
-  const [users, setUsers] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetch("http://localhost:3001/api/users")
-      .then((res) => res.json())
-      .then((users: User[]) => setUsers(users))
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, []);
 
   const selectUser = (user: User) => setUser(user);
 

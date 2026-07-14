@@ -13,3 +13,7 @@ export interface UsersContextInterface {
   users: User[];
   selectUser: (user: User) => void;
 }
+
+export type UseUsersAPIProps = {
+  skip?: boolean;
+};
