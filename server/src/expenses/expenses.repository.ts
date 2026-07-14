@@ -8,8 +8,14 @@ class ExpensesRepository {
     this.expenses = INITIAL_EXPENSES;
   }
 
-  public getUserExpenses({ userId }: { userId: string }) {
+  public getRequestedExpenses({ userId }: { userId: string }) {
     return this.expenses.filter(({ requesterId }) => requesterId === userId);
+  }
+
+  public getExpensesToApprove({ userId }: { userId: string }) {
+    return this.expenses.filter((expense) =>
+      expense.events.some((event) => event.approverId === userId),
+    );
   }
 }
 

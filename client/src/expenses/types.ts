@@ -20,3 +20,7 @@ export interface Expense {
   values: ExpenseValues;
   events: ExpenseEvent[];
 }
+
+export interface UseExpensesAPIProps {
+  filter: "requester" | "approver";
+}
