@@ -1,0 +1,61 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Expense } from "../types";
+import { API_BASE_PATH } from "../../shared/constants";
+import { fetcherAPI } from "../../shared/fetcherAPI";
+import { useParams } from "react-router";
+
+export const useExpenseAPI = () => {
+  const { id } = useParams<{ id: string }>();
+
+  const [expense, setExpense] = useState<Expense>();
+  const [loading, setLoading] = useState(false);
+
+  const abortControllerRef = useRef<AbortController | null>(null);
+
+  const fetchExpense = useCallback(async () => {
+    if (!id) return;
+
+    const abortController = new AbortController();
+    abortControllerRef.current = abortController;
+
+    setLoading(true);
+
+    try {
+      const expense = await fetcherAPI<Expense>(
+        `${API_BASE_PATH}/expenses/${id}`,
+        { signal: abortController.signal },
+      );
+
+      setExpense(expense);
+    } catch (err) {
+      if (!(err instanceof Error)) {
+        console.error("Something went wrong");
+        return;
+      }
+
+      if (err.name === "AbortError") {
+        return;
+      }
+
+      console.error("Error fetching expenses:", err.message);
+    } finally {
+      setLoading(false);
+      if (abortControllerRef.current === abortController) {
+        abortControllerRef.current = null;
+      }
+    }
+  }, [id]);
+
+  useEffect(() => {
+    fetchExpense();
+
+    return () => {
+      if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+        abortControllerRef.current = null;
+      }
+    };
+  }, [fetchExpense]);
+
+  return { expense, loading, fetchExpense };
+};

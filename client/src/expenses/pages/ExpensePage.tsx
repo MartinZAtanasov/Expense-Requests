@@ -1,8 +1,10 @@
-import { Box } from "@mui/material";
-import { useParams } from "react-router";
+import { Box, CircularProgress } from "@mui/material";
+import { useExpenseAPI } from "../hooks/useExpenseAPI";
 
 export const ExpensePage = () => {
-  const { id } = useParams<{ id: string }>();
+  const { expense, loading } = useExpenseAPI();
 
-  return <Box>Expense {id}</Box>;
+  if (loading) return <CircularProgress />;
+
+  return <Box>Expense {expense?.id}</Box>;
 };
