@@ -3,7 +3,7 @@ import { expensesRepository } from "./expenses.repository";
 
 const router = express.Router();
 
-router.get("/", async (req, res) => {
+router.get("/", (req, res) => {
   try {
     const userId = req.headers["x-user-id"];
 
@@ -29,6 +29,19 @@ router.get("/", async (req, res) => {
     ];
 
     return res.json(allExpenses);
+  } catch (error) {
+    return res.status(500).json({
+      error: "Internal Server Error",
+      message: "Failed to fetch expenses",
+    });
+  }
+});
+
+router.get("/:id", (req, res) => {
+  try {
+    const id = req.params.id;
+    const expense = expensesRepository.getExpense({ id });
+    return res.json(expense);
   } catch (error) {
     return res.status(500).json({
       error: "Internal Server Error",

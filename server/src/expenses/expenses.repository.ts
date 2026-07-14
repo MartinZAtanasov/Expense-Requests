@@ -17,6 +17,10 @@ class ExpensesRepository {
       expense.events.some((event) => event.approverId === userId),
     );
   }
+
+  public getExpense({ id }: { id: string }) {
+    return this.expenses.find((expense) => expense.id === id);
+  }
 }
 
 export const expensesRepository = new ExpensesRepository();
