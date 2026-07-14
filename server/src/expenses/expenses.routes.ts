@@ -4,4 +4,4 @@ const router = express.Router();
 
 router.post("/", (req, res) => {});
 
-export const requestsRouter = router;
+export const expensesRouter = router;
