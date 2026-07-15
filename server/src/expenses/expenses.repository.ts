@@ -1,3 +1,4 @@
+import { NotFoundError } from "../shared/middleware/globalErrorHandler.middleware";
 import { INITIAL_EXPENSES } from "./data";
 import { Expense } from "./expenses.model";
 import { FinalizeType } from "./expenses.validation";
@@ -33,7 +34,9 @@ class ExpensesRepository {
   }
 
   public getExpense({ id }: { id: string }) {
-    return this.expenses.find((expense) => expense.id === id);
+    const expense = this.expenses.find((expense) => expense.id === id);
+    if (!expense) throw new NotFoundError();
+    return expense;
   }
 
   public createExpense({
@@ -66,7 +69,6 @@ class ExpensesRepository {
     userId: string;
   }) {
     const expense = this.getExpense({ id });
-    if (!expense) return null;
 
     expense.values = expenseValues;
     expense.events.push({

@@ -6,11 +6,7 @@ export const expenseValuesBaseSchema = z.object({
     (value) => value || undefined,
     z.enum(["Travel", "Meal", "Software", "Office", "Other"]).optional(),
   ),
-  amountCents: z.preprocess((value) => {
-    if (typeof value !== "number") return 0;
-    if (value < 0) return 0;
-    return value;
-  }, z.number().int().min(0, "Should be positive number").optional()),
+  amountCents: z.number().int().min(0, "Cannot be negative").optional(),
   description: z.string().optional(),
   billable: z.boolean().optional(),
   client: z.string().optional(),

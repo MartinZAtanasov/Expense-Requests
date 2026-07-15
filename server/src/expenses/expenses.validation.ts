@@ -111,3 +111,20 @@ export const validateFinalizeExpenseType = (input: unknown) => {
 
   return data;
 };
+
+export const validateIfUserAllowedToUpdateExpense = (
+  expense: Expense,
+  requesterId: string,
+) => {
+  if (expense.requesterId !== requesterId) {
+    throw new ValidationError("Not allowed to update");
+  }
+};
+
+export const validateIfCanGetExpense = (expense: Expense, userId: string) => {
+  const canGetExpense = expense.events.find(
+    ({ actorId, approverId }) => actorId === userId || approverId === userId,
+  );
+
+  if (!canGetExpense) throw new ValidationError("Cant get expense");
+};
