@@ -25,7 +25,7 @@ export function usePostFetchAPI<T>(options: UseFetchOptions) {
   }, []);
 
   const execute = useCallback(
-    async (body: unknown) => {
+    async (body?: unknown, onSuccess?: () => void) => {
       // Cancel any ongoing request before starting a new one
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
@@ -42,7 +42,7 @@ export function usePostFetchAPI<T>(options: UseFetchOptions) {
         const response = await fetch(url, {
           method: "POST",
           signal: abortController.signal,
-          body: JSON.stringify(body),
+          body: body ? JSON.stringify(body) : undefined,
           headers: {
             ...(userId && { "x-user-id": userId }),
             "Content-Type": "application/json",
@@ -62,6 +62,7 @@ export function usePostFetchAPI<T>(options: UseFetchOptions) {
         if (abortControllerRef.current === abortController) {
           setData(result);
           setError(null);
+          onSuccess?.();
           return result;
         }
       } catch (err) {
