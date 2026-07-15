@@ -1,9 +1,9 @@
 import { User } from "../types";
 import { API_BASE_PATH } from "../../shared/constants";
-import { useFetchAPI } from "../../shared/useFetchAPI";
+import { useGetFetchAPI } from "../../shared/useGetFetchAPI";
 
 export const useUsersAPI = () => {
-  const { data, loading } = useFetchAPI<User[]>({
+  const { data, loading } = useGetFetchAPI<User[]>({
     url: `${API_BASE_PATH}/users`,
   });
 

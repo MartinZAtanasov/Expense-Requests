@@ -6,7 +6,7 @@ export const EXPENSE_TYPES: ExpenseValues["expenseType"][] = [
   "Software",
   "Office",
   "Other",
-] as const;
+];
 
 export const HIGH_AMOUNT_THRESHOLD = 100000 as const;
 
