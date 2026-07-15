@@ -55,7 +55,7 @@ export const validateExpenseValuesForSubmit = (values: Expense["values"]) => {
   return sanitizeExpenseValues(data);
 };
 
-const PROESSED_EXPENSE_STATUSES: Expense["events"][number]["type"][] = [
+const PROCESSED_EXPENSE_STATUSES: Expense["events"][number]["type"][] = [
   "approved",
   "rejected",
   "submitted",
@@ -63,20 +63,20 @@ const PROESSED_EXPENSE_STATUSES: Expense["events"][number]["type"][] = [
 
 export const validateIfExpenseAlreadyProcessed = (expense: Expense) => {
   const event = expense.events.find(({ type }) =>
-    PROESSED_EXPENSE_STATUSES.includes(type),
+    PROCESSED_EXPENSE_STATUSES.includes(type),
   );
 
   if (event) throw new ValidationError(`Event already ${event.type}`);
 };
 
-const FINILIZED_EXPENSE_STATUSES: Expense["events"][number]["type"][] = [
+const FINALIZED_EXPENSE_STATUSES: Expense["events"][number]["type"][] = [
   "approved",
   "rejected",
 ];
 
 export const validateIfExpenseAlreadyFinalized = (expense: Expense) => {
   const event = expense.events.find(({ type }) =>
-    FINILIZED_EXPENSE_STATUSES.includes(type),
+    FINALIZED_EXPENSE_STATUSES.includes(type),
   );
 
   if (event) throw new ValidationError(`Event already ${event.type}`);
