@@ -5,6 +5,7 @@ import {
   expenseValuesBaseSchema,
   expenseValuesSubmitSchema,
 } from "./expenses.model";
+import { z } from "zod";
 
 const sanitizeExpenseValues = (
   values: Expense["values"],
@@ -66,4 +67,47 @@ export const validateIfExpenseAlreadyProcessed = (expense: Expense) => {
   );
 
   if (event) throw new ValidationError(`Event already ${event.type}`);
+};
+
+const FINILIZED_EXPENSE_STATUSES: Expense["events"][number]["type"][] = [
+  "approved",
+  "rejected",
+];
+
+export const validateIfExpenseAlreadyFinalized = (expense: Expense) => {
+  const event = expense.events.find(({ type }) =>
+    FINILIZED_EXPENSE_STATUSES.includes(type),
+  );
+
+  if (event) throw new ValidationError(`Event already ${event.type}`);
+};
+
+export const validateExpenseApprover = (
+  expense: Expense,
+  approverId: string,
+) => {
+  const event = expense.events.find(({ type }) => type === "submitted");
+  if (event?.approverId !== approverId) {
+    throw new ValidationError("Not allowed to approve");
+  }
+};
+
+const finalizeExpenseTypeSchema = z.object({
+  type: z.enum(["rejected", "approved"]),
+});
+
+export type FinalizeType = z.infer<typeof finalizeExpenseTypeSchema>;
+
+export const validateFinalizeExpenseType = (input: unknown) => {
+  const { data, error, success } = finalizeExpenseTypeSchema.safeParse(input);
+
+  if (!success && error) {
+    const errorMessages = error.issues
+      .map((issue) => `${issue.path} - ${issue.message}`)
+      .join(" | ");
+
+    throw new ValidationError(errorMessages);
+  }
+
+  return data;
 };

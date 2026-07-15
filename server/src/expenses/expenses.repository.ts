@@ -1,11 +1,16 @@
 import { INITIAL_EXPENSES } from "./data";
 import { Expense } from "./expenses.model";
+import { FinalizeType } from "./expenses.validation";
 
 class ExpensesRepository {
   private expenses: Expense[] = [];
 
   constructor() {
     this.expenses = INITIAL_EXPENSES;
+  }
+
+  private generateDateString() {
+    return new Date().toISOString();
   }
 
   private generateId() {
@@ -40,7 +45,7 @@ class ExpensesRepository {
   }) {
     const newExpense: Expense = {
       events: [
-        { actorId: userId, at: new Date().toISOString(), type: "created" },
+        { actorId: userId, at: this.generateDateString(), type: "created" },
       ],
       id: this.generateId(),
       requesterId: userId,
@@ -60,14 +65,16 @@ class ExpensesRepository {
     expenseValues: Expense["values"];
     userId: string;
   }) {
-    const expense = this.expenses.find((expense) => expense.id === id);
+    const expense = this.getExpense({ id });
     if (!expense) return null;
+
     expense.values = expenseValues;
     expense.events.push({
       actorId: userId,
-      at: new Date().toISOString(),
+      at: this.generateDateString(),
       type: "updated",
     });
+
     return expense;
   }
 
@@ -80,7 +87,7 @@ class ExpensesRepository {
     expenseValues: Expense["values"];
     approverId: string;
   }) {
-    const expense = this.expenses.find((expense) => expense.id === id);
+    const expense = this.getExpense({ id });
     if (!expense) return null;
 
     expense.values = expenseValues;
@@ -90,6 +97,27 @@ class ExpensesRepository {
       type: "submitted",
       approverId,
       at: new Date().toISOString(),
+    });
+
+    return expense;
+  }
+
+  public finalizeExpense({
+    id,
+    approverId,
+    type,
+  }: {
+    id: string;
+    approverId: string;
+    type: FinalizeType["type"];
+  }) {
+    const expense = this.getExpense({ id });
+    if (!expense) return;
+
+    expense.events.push({
+      actorId: approverId,
+      at: this.generateDateString(),
+      type,
     });
 
     return expense;

@@ -3,7 +3,10 @@ import { expensesRepository } from "./expenses.repository";
 import { getValidUserIdFromRequest } from "../shared/helpers/request";
 import {
   validateBaseExpenseValues,
+  validateExpenseApprover,
   validateExpenseValuesForSubmit,
+  validateFinalizeExpenseType,
+  validateIfExpenseAlreadyFinalized,
   validateIfExpenseAlreadyProcessed,
 } from "./expenses.validation";
 import {
@@ -93,6 +96,30 @@ router.post("/:id/submit", (req, res) => {
   expensesRepository.submitExpense({ id, approverId, expenseValues });
 
   return res.json(expense);
+});
+
+router.post("/:id/finalize", (req, res) => {
+  const userId = getValidUserIdFromRequest(req);
+  const id = req.params.id;
+
+  const { type } = validateFinalizeExpenseType(req.body);
+
+  const expense = expensesRepository.getExpense({
+    id,
+  });
+
+  if (!expense) throw new NotFoundError();
+
+  validateIfExpenseAlreadyFinalized(expense);
+  validateExpenseApprover(expense, userId);
+
+  const finalizedExpense = expensesRepository.finalizeExpense({
+    id,
+    approverId: userId,
+    type,
+  });
+
+  return res.json(finalizedExpense);
 });
 
 export const expensesRouter = router;
