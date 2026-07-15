@@ -1,21 +1,17 @@
 import { createContext, PropsWithChildren, useState } from "react";
-import { User, UsersContextInterface } from "../types";
-import { useUsersAPI } from "../hooks/useUsersAPI";
+import { User, UserContextInterface } from "../types";
 
-export const UsersContext = createContext<UsersContextInterface>({
-  loading: true,
+export const UserContext = createContext<UserContextInterface>({
   user: undefined,
-  users: [],
   selectUser: () => {},
 });
 
 const LS_CACHE_KEY = "SELECTED_USER" as const;
 
-export const UsersContextProvider = ({ children }: PropsWithChildren) => {
+export const UserContextProvider = ({ children }: PropsWithChildren) => {
   const cachedSelectedUser = localStorage.getItem(LS_CACHE_KEY);
 
-  const { loading, users } = useUsersAPI();
-  const [user, setUser] = useState<UsersContextInterface["user"]>(
+  const [user, setUser] = useState<UserContextInterface["user"]>(
     cachedSelectedUser ? JSON.parse(cachedSelectedUser) : undefined,
   );
 
@@ -29,8 +25,8 @@ export const UsersContextProvider = ({ children }: PropsWithChildren) => {
   };
 
   return (
-    <UsersContext.Provider value={{ user, loading, users, selectUser }}>
+    <UserContext.Provider value={{ user, selectUser }}>
       {children}
-    </UsersContext.Provider>
+    </UserContext.Provider>
   );
 };

@@ -10,7 +10,7 @@ import { useExpenseAPI } from "../hooks/useExpenseAPI";
 import { ExpenseForm } from "../components/ExpenseForm";
 import { ExpenseEventHistoryTable } from "../components/ExpenseEventHistory";
 import { getExpenseFormStatus, getFormErrors } from "../helpers";
-import { useUsersContext } from "../../users/hooks/useUsersContext";
+import { useUserContext } from "../../users/hooks/useUserContext";
 
 export const ExpensePage = () => {
   const {
@@ -26,7 +26,7 @@ export const ExpensePage = () => {
     errorUpdateExpense,
   } = useExpenseAPI();
 
-  const { user } = useUsersContext();
+  const { user } = useUserContext();
 
   if (loadingExpense) return <CircularProgress />;
   if (!expense) return <Typography>No expense found</Typography>;

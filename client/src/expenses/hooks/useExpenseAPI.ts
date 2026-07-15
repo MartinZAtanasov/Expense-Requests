@@ -1,13 +1,13 @@
 import { Expense, ExpenseValues } from "../types";
 import { API_BASE_PATH } from "../../shared/constants";
 import { useNavigate, useParams } from "react-router";
-import { useUsersContext } from "../../users/hooks/useUsersContext";
 import { usePostFetchAPI } from "../../shared/usePostFetchAPI";
 import { useGetFetchAPI } from "../../shared/useGetFetchAPI";
+import { useUserContext } from "../../users/hooks/useUserContext";
 
 export const useExpenseAPI = () => {
   const { id } = useParams<{ id: string }>();
-  const { user } = useUsersContext();
+  const { user } = useUserContext();
   const navigate = useNavigate();
 
   const {

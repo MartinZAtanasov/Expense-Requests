@@ -1,17 +1,15 @@
-import { Box, Button, CircularProgress, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { Outlet, useNavigate } from "react-router";
-import { useUsersContext } from "../users/hooks/useUsersContext";
+import { useUserContext } from "../users/hooks/useUserContext";
 
 export const BaseLayout = () => {
-  const { user, selectUser, loading } = useUsersContext();
+  const { user, selectUser } = useUserContext();
   const navigate = useNavigate();
 
   const onLogout = () => {
     selectUser(undefined);
     navigate("/users");
   };
-
-  if (loading) return <CircularProgress />;
 
   return (
     <Box

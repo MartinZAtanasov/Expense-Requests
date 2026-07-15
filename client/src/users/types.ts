@@ -7,9 +7,7 @@ export interface User {
   managerId: string | null;
 }
 
-export interface UsersContextInterface {
-  loading: boolean;
+export interface UserContextInterface {
   user: User | undefined;
-  users: User[];
   selectUser: (user?: User) => void;
 }

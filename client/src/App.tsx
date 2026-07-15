@@ -3,16 +3,16 @@ import { BaseLayout } from "./layout/BaseLayout";
 import { CssBaseline } from "@mui/material";
 import { UsersPage } from "./users/pages/UsersPage";
 import { ExpensesPage } from "./expenses/pages/ExpensesPage";
-import { UsersContextProvider } from "./users/context/UsersContext";
 import { ExpensePage } from "./expenses/pages/ExpensePage";
 import { CreateExpensePage } from "./expenses/pages/CreateExpensePage";
+import { UserContextProvider } from "./users/context/UserContextProvider";
 
 function App() {
   return (
     <>
       <CssBaseline />
 
-      <UsersContextProvider>
+      <UserContextProvider>
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Navigate to="/users" replace />} />
@@ -25,7 +25,7 @@ function App() {
             </Route>
           </Routes>
         </BrowserRouter>
-      </UsersContextProvider>
+      </UserContextProvider>
     </>
   );
 }

@@ -14,11 +14,13 @@ import {
 import { Fragment } from "react/jsx-runtime";
 import { User } from "../types";
 import { useNavigate } from "react-router";
-import { useUsersContext } from "../hooks/useUsersContext";
+import { useUsersAPI } from "../hooks/useUsersAPI";
+import { useUserContext } from "../hooks/useUserContext";
 
 export const UsersPage = () => {
   const navigate = useNavigate();
-  const { loading, users, selectUser } = useUsersContext();
+  const { loading, users } = useUsersAPI();
+  const { selectUser } = useUserContext();
 
   if (loading) return <CircularProgress />;
 
