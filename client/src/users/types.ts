@@ -11,5 +11,5 @@ export interface UsersContextInterface {
   loading: boolean;
   user: User | undefined;
   users: User[];
-  selectUser: (user: User) => void;
+  selectUser: (user?: User) => void;
 }

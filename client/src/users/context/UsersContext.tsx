@@ -19,9 +19,13 @@ export const UsersContextProvider = ({ children }: PropsWithChildren) => {
     cachedSelectedUser ? JSON.parse(cachedSelectedUser) : undefined,
   );
 
-  const selectUser = (user: User) => {
+  const selectUser = (user?: User) => {
     setUser(user);
-    localStorage.setItem(LS_CACHE_KEY, JSON.stringify(user));
+    if (user) {
+      localStorage.setItem(LS_CACHE_KEY, JSON.stringify(user));
+    } else {
+      localStorage.removeItem(LS_CACHE_KEY);
+    }
   };
 
   return (
