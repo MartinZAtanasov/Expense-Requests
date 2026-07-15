@@ -84,5 +84,5 @@ export function useGetFetchAPI<T>(options: UseFetchOptions) {
     execute();
   }, [execute, skip]); // effect cleanup already covered by the global unmount cleanup
 
-  return { data, loading, error };
+  return { data, loading, error, refetch: execute };
 }

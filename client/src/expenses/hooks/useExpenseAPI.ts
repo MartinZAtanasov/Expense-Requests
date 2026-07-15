@@ -10,28 +10,36 @@ export const useExpenseAPI = () => {
   const { user } = useUsersContext();
   const navigate = useNavigate();
 
-  const navigateToExpenses = () => navigate("/expenses");
-
-  const { data: expense, loading: loadingExpense } = useGetFetchAPI<Expense>({
+  const {
+    data: expense,
+    loading: loadingExpense,
+    refetch: refetchExpense,
+  } = useGetFetchAPI<Expense>({
     url: `${API_BASE_PATH}/expenses/${id}`,
     skip: !id,
     userId: user?.id,
   });
 
-  const { execute: executeCreateExpense } = usePostFetchAPI<Expense>({
-    url: `${usePostFetchAPI}/expenses`,
+  const {
+    execute: executeCreateExpense,
+    error: errorCreateExpense,
+    loading: loadingCreateExpense,
+  } = usePostFetchAPI<Expense>({
+    url: `${API_BASE_PATH}/expenses`,
     userId: user?.id,
   });
 
-  const { execute: executeUpdateExpense } = usePostFetchAPI<Expense>({
-    url: `${API_BASE_PATH}/expenses/${id}`,
-    userId: user?.id,
-  });
+  const { execute: executeUpdateExpense, error: errorUpdateExpense } =
+    usePostFetchAPI<Expense>({
+      url: `${API_BASE_PATH}/expenses/${id}`,
+      userId: user?.id,
+    });
 
   const {
     execute: executeSubmitExpense,
     error: errorSubmitExpense,
     loading: loadingSubmitExpense,
+    clearErrors: clearErrorsSubmitExpense,
   } = usePostFetchAPI<Expense>({
     url: `${API_BASE_PATH}/expenses/${id}/submit`,
     userId: user?.id,
@@ -47,16 +55,20 @@ export const useExpenseAPI = () => {
   });
 
   const createExpense = (expenseValues: ExpenseValues) =>
-    executeCreateExpense(expenseValues, navigateToExpenses);
+    executeCreateExpense(expenseValues, ({ id }) =>
+      navigate(`/expenses/${id}`),
+    );
 
   const updateExpense = (expenseValues: ExpenseValues) =>
-    executeUpdateExpense(expenseValues, navigateToExpenses);
+    executeUpdateExpense(expenseValues, () => {
+      clearErrorsSubmitExpense();
+      refetchExpense();
+    });
 
-  const submitExpense = () =>
-    executeSubmitExpense(undefined, navigateToExpenses);
+  const submitExpense = () => executeSubmitExpense(undefined, refetchExpense);
 
   const finalizeExpense = (type: "approved" | "rejected") =>
-    executeFinalizeExpense({ type }, navigateToExpenses);
+    executeFinalizeExpense({ type }, refetchExpense);
 
   return {
     expense,
@@ -69,5 +81,8 @@ export const useExpenseAPI = () => {
     finalizeExpense,
     errorFinalizeExpense,
     loadingFinalizeExpense,
+    errorCreateExpense,
+    loadingCreateExpense,
+    errorUpdateExpense,
   };
 };

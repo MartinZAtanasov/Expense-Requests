@@ -1,4 +1,7 @@
-import { ValidationError } from "../shared/middleware/globalErrorHandler.middleware";
+import {
+  ValidationError,
+  ValidationIssue,
+} from "../shared/middleware/globalErrorHandler.middleware";
 import { HIGH_AMOUNT_THRESHOLD } from "./constants";
 import {
   Expense,
@@ -31,11 +34,12 @@ export const validateBaseExpenseValues = (values: unknown) => {
   const { data, error, success } = expenseValuesBaseSchema.safeParse(values);
 
   if (!success && error) {
-    const errorMessages = error.issues
-      .map((issue) => `${issue.path} - ${issue.message}`)
-      .join(" | ");
+    const issues: ValidationIssue[] = error.issues.map((issue) => ({
+      path: issue.path.join("."),
+      message: issue.message,
+    }));
 
-    throw new ValidationError(errorMessages);
+    throw new ValidationError(issues);
   }
 
   return sanitizeExpenseValues(data);
@@ -45,11 +49,12 @@ export const validateExpenseValuesForSubmit = (values: Expense["values"]) => {
   const { data, error, success } = expenseValuesSubmitSchema.safeParse(values);
 
   if (!success && error) {
-    const errorMessages = error.issues
-      .map((issue) => `${issue.path} - ${issue.message}`)
-      .join(" | ");
+    const issues: ValidationIssue[] = error.issues.map((issue) => ({
+      path: issue.path.join("."), // Turns ['address', 'street'] into "address.street"
+      message: issue.message,
+    }));
 
-    throw new ValidationError(errorMessages);
+    throw new ValidationError(issues);
   }
 
   return sanitizeExpenseValues(data);
