@@ -7,6 +7,13 @@ export class ValidationError extends Error {
   }
 }
 
+export class ApproverError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ApproverError";
+  }
+}
+
 export class NotFoundError extends Error {
   constructor() {
     super();
@@ -22,7 +29,12 @@ export class AuthenticationError extends Error {
 }
 
 export const globalErrorHandler = (
-  err: Error | ValidationError | NotFoundError,
+  err:
+    | Error
+    | ValidationError
+    | NotFoundError
+    | ApproverError
+    | AuthenticationError,
   _: Request,
   res: Response,
   next: NextFunction,
@@ -31,6 +43,12 @@ export const globalErrorHandler = (
     return res
       .status(400)
       .json({ error: "Validation error", details: err.message });
+  }
+
+  if (err.name === "ApproverError") {
+    return res
+      .status(400)
+      .json({ error: "Approver error", details: err.message });
   }
 
   if (err.name === "NotFoundError") {

@@ -70,6 +70,30 @@ class ExpensesRepository {
     });
     return expense;
   }
+
+  public submitExpense({
+    id,
+    expenseValues,
+    approverId,
+  }: {
+    id: string;
+    expenseValues: Expense["values"];
+    approverId: string;
+  }) {
+    const expense = this.expenses.find((expense) => expense.id === id);
+    if (!expense) return null;
+
+    expense.values = expenseValues;
+
+    expense.events.push({
+      actorId: expense.requesterId,
+      type: "submitted",
+      approverId,
+      at: new Date().toISOString(),
+    });
+
+    return expense;
+  }
 }
 
 export const expensesRepository = new ExpensesRepository();

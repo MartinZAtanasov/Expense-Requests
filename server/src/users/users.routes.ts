@@ -1,10 +1,10 @@
 import express from "express";
-import { userRepository } from "./users.repository";
+import { usersRepository } from "./users.repository";
 
 const router = express.Router();
 
 router.get("/", (_, res) => {
-  const users = userRepository.getAll();
+  const users = usersRepository.getAll();
   return res.json(users);
 });
 

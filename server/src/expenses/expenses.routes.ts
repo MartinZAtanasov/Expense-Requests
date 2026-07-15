@@ -1,13 +1,21 @@
 import express from "express";
 import { expensesRepository } from "./expenses.repository";
-import { getUserIdFromRequest } from "../shared/helpers/request";
-import { validateBaseExpenseValues } from "./expenses.validation";
-import { NotFoundError } from "../shared/middleware/globalErrorHandler.middleware";
+import { getValidUserIdFromRequest } from "../shared/helpers/request";
+import {
+  validateBaseExpenseValues,
+  validateExpenseValuesForSubmit,
+  validateIfExpenseAlreadyProcessed,
+} from "./expenses.validation";
+import {
+  NotFoundError,
+  ValidationError,
+} from "../shared/middleware/globalErrorHandler.middleware";
+import { approverService } from "./approver.service";
 
 const router = express.Router();
 
 router.get("/", async (req, res) => {
-  const userId = getUserIdFromRequest(req);
+  const userId = getValidUserIdFromRequest(req);
 
   const { filter } = req.query as { filter?: "requester" | "approver" };
 
@@ -37,7 +45,7 @@ router.get("/:id", (req, res) => {
 });
 
 router.post("/", (req, res) => {
-  const userId = getUserIdFromRequest(req);
+  const userId = getValidUserIdFromRequest(req);
   const expenseValues = validateBaseExpenseValues(req.body);
   const newExpense = expensesRepository.createExpense({
     expenseValues,
@@ -48,7 +56,7 @@ router.post("/", (req, res) => {
 });
 
 router.post("/:id", (req, res) => {
-  const userId = getUserIdFromRequest(req);
+  const userId = getValidUserIdFromRequest(req);
   const id = req.params.id;
   const expenseValues = validateBaseExpenseValues(req.body);
   const expense = expensesRepository.updateExpense({
@@ -58,6 +66,31 @@ router.post("/:id", (req, res) => {
   });
 
   if (!expense) throw new NotFoundError();
+
+  return res.json(expense);
+});
+
+router.post("/:id/submit", (req, res) => {
+  const userId = getValidUserIdFromRequest(req);
+  const id = req.params.id;
+
+  const expense = expensesRepository.getExpense({
+    id,
+  });
+
+  if (!expense) throw new NotFoundError();
+
+  validateIfExpenseAlreadyProcessed(expense);
+
+  if (userId !== expense.requesterId) {
+    throw new ValidationError("Only requester can submit expense");
+  }
+
+  const expenseValues = validateExpenseValuesForSubmit(expense.values);
+
+  const approverId = approverService.findApprover(expense);
+
+  expensesRepository.submitExpense({ id, approverId, expenseValues });
 
   return res.json(expense);
 });

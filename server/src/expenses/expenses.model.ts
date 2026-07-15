@@ -1,4 +1,5 @@
 import z from "zod";
+import { HIGH_AMOUNT_THRESHOLD } from "./constants";
 
 export const expenseValuesBaseSchema = z.object({
   expenseType: z.preprocess(
@@ -14,11 +15,11 @@ export const expenseValuesBaseSchema = z.object({
   billable: z.boolean().optional(),
   client: z.string().optional(),
   additionalJustification: z.string().optional(),
+  otherReason: z.string().optional(),
 });
 
 export const expenseValuesSubmitSchema = expenseValuesBaseSchema
   .required({ expenseType: true, amountCents: true, description: true })
-  .extend({ billable: z.boolean().default(false) })
   .superRefine((data, ctx) => {
     if (data.billable && !data.client) {
       ctx.addIssue({
@@ -28,17 +29,17 @@ export const expenseValuesSubmitSchema = expenseValuesBaseSchema
       });
     }
 
-    if (data.expenseType === "Other" && !data.additionalJustification) {
+    if (data.expenseType === "Other" && !data.otherReason) {
       ctx.addIssue({
         code: "custom",
-        path: ["additionalJustification"],
-        message: "Additional justification required for 'Other' expense type",
+        path: ["otherReason"],
+        message: "Other reason required for 'Other' expense type",
       });
     }
 
     if (
       data.amountCents &&
-      data.amountCents >= 100000 &&
+      data.amountCents >= HIGH_AMOUNT_THRESHOLD &&
       !data.additionalJustification
     ) {
       ctx.addIssue({
