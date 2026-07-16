@@ -19,8 +19,6 @@ export class ApproverService {
 
   findApprover(expense: Expense): string {
     for (const [index, strategy] of this.approvalChain.entries()) {
-      if (!strategy.canHandle(expense)) continue;
-
       const { approverId, error } = strategy.getApprover(expense);
 
       if (error) {

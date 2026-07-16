@@ -7,7 +7,7 @@ interface UseFetchOptions {
 
 export interface ApiErrorDetails {
   message?: string;
-  details?: Array<{ path: string; message: string }>;
+  details?: string | Array<{ path: string; message: string }>;
 }
 
 class ApiError extends Error {

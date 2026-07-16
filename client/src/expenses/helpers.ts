@@ -25,7 +25,7 @@ export const getFormErrors = (errorDetails: ApiErrorDetails | null) => {
 
   const errors: Record<string, { message: string; type: string }> = {};
 
-  if (errorDetails.details) {
+  if (Array.isArray(errorDetails.details)) {
     errorDetails.details.forEach(({ path, message }) => {
       errors[path] = { message, type: "server" };
     });

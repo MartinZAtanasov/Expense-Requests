@@ -4,6 +4,7 @@ import {
   Card,
   CardContent,
   CircularProgress,
+  FormHelperText,
   Typography,
 } from "@mui/material";
 import { useExpenseAPI } from "../hooks/useExpenseAPI";
@@ -41,6 +42,11 @@ export const ExpensePage = () => {
 
   const formErrors = getFormErrors(errorUpdateExpense || errorSubmitExpense);
 
+  const generalSubmitError =
+    typeof errorSubmitExpense?.details === "string"
+      ? errorSubmitExpense?.details
+      : undefined;
+
   return (
     <Box sx={{ display: "flex", gap: 10 }}>
       <Box>
@@ -68,11 +74,20 @@ export const ExpensePage = () => {
             </Card>
           </Box>
 
-          {renderSubmit && !errorSubmitExpense && (
+          {renderSubmit && (
             <Box sx={{ mt: 4 }}>
-              <Button variant="contained" onClick={() => submitExpense()}>
+              <Button
+                disabled={Boolean(errorSubmitExpense)}
+                variant="contained"
+                onClick={() => submitExpense()}
+              >
                 SUBMIT
               </Button>
+              {generalSubmitError && (
+                <FormHelperText color="error">
+                  {generalSubmitError}
+                </FormHelperText>
+              )}
             </Box>
           )}
         </Box>

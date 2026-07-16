@@ -8,17 +8,15 @@ type ApproverResponse = { approverId: string | null; error?: string };
 
 export interface ApprovalStrategy {
   getApprover(expense: Expense): ApproverResponse;
-  canHandle(expense: Expense): boolean;
 }
 
 export class ManagerApprovalStrategy implements ApprovalStrategy {
   constructor(private usersRepository: UsersRepository) {}
 
-  canHandle(expense: Expense): boolean {
-    return (expense.values.amountCents || 0) < HIGH_AMOUNT_THRESHOLD;
-  }
-
   getApprover(expense: Expense): ApproverResponse {
+    const canHandle = (expense.values.amountCents || 0) < HIGH_AMOUNT_THRESHOLD;
+    if (!canHandle) return { approverId: null };
+
     const requester = this.usersRepository.getUser(expense.requesterId);
 
     if (!requester?.managerId || requester.managerId === requester.id) {
@@ -32,10 +30,6 @@ export class ManagerApprovalStrategy implements ApprovalStrategy {
 export class FinanceApprovalStrategy implements ApprovalStrategy {
   constructor(private usersRepository: UsersRepository) {}
 
-  canHandle(expense: Expense): boolean {
-    return (expense.values.amountCents || 0) >= HIGH_AMOUNT_THRESHOLD;
-  }
-
   getApprover(expense: Expense): ApproverResponse {
     const requester = this.usersRepository.getUser(expense.requesterId);
     const financeUsers = this.usersRepository.getFinanceUsers();
@@ -44,7 +38,7 @@ export class FinanceApprovalStrategy implements ApprovalStrategy {
     if (financeUsers.length === 1 && financeUsers[0].id === requester?.id) {
       return {
         approverId: null,
-        error: "Finance user cant approve his own expense",
+        error: "Cant approve own request expense",
       };
     }
 

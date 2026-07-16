@@ -24,7 +24,7 @@ export const BaseLayout = () => {
     >
       {user && (
         <Box sx={{ position: "fixed", top: 0, left: 0, p: 1 }}>
-          <Typography>
+          <Typography sx={{ fontWeight: "bold" }}>
             {user
               ? `Logged in as ${user.name} / ${user.role}`
               : `Not logged in`}
@@ -38,6 +38,10 @@ export const BaseLayout = () => {
               <Button onClick={onLogout}>Log out</Button>
               <span>|</span>
               <Button onClick={() => navigate("/expenses")}>Expenses</Button>
+              <span>|</span>
+              <Button onClick={() => navigate("/expenses/new")}>
+                New Expenses
+              </Button>
             </Box>
           )}
         </Box>

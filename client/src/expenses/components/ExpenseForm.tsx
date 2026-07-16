@@ -106,7 +106,7 @@ export const ExpenseForm = ({ onSubmit, initialValues, errors }: Props) => {
           )}
         </FormControl>
       )}
-      {amountCents > HIGH_AMOUNT_THRESHOLD && (
+      {amountCents >= HIGH_AMOUNT_THRESHOLD && (
         <TextField
           label="Additional justification"
           multiline
