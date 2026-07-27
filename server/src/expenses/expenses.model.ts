@@ -10,7 +10,10 @@ export const expenseValuesBaseSchema = z.object({
     (value) => (value === null ? undefined : value),
     z.number().int().min(0, "Cannot be negative").optional(),
   ),
-  description: z.string().optional(),
+  description: z.preprocess(
+    (value) => value || undefined,
+    z.string().optional(),
+  ),
   billable: z.boolean().optional(),
   client: z.string().optional(),
   additionalJustification: z.string().optional(),
