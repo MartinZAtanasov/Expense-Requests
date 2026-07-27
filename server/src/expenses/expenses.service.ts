@@ -8,6 +8,7 @@ import {
   validateIfExpenseAlreadyFinalized,
   validateIfExpenseAlreadyProcessed,
   validateIfCanGetExpense,
+  validateIfExpenseNotSubmitted,
 } from "./expenses.validation";
 import { approverService } from "./approver.service";
 
@@ -83,6 +84,7 @@ export const expenseService = {
       id,
     });
 
+    validateIfExpenseNotSubmitted(expense);
     validateExpenseApprover(expense, userId);
     validateIfExpenseAlreadyFinalized(expense);
 

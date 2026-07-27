@@ -87,6 +87,11 @@ export const validateIfExpenseAlreadyFinalized = (expense: Expense) => {
   if (event) throw new ValidationError(`Event already ${event.type}`);
 };
 
+export const validateIfExpenseNotSubmitted = (expense: Expense) => {
+  const isSubmitted = expense.events.some(({ type }) => type === "submitted");
+  if (!isSubmitted) throw new ValidationError("Expense not yet submitted");
+};
+
 export const validateExpenseApprover = (
   expense: Expense,
   approverId: string,
