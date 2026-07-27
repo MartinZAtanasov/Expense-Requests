@@ -84,7 +84,7 @@ export const ExpensePage = () => {
                 SUBMIT
               </Button>
               {generalSubmitError && (
-                <FormHelperText color="error">
+                <FormHelperText error color="error">
                   {generalSubmitError}
                 </FormHelperText>
               )}
@@ -113,9 +113,9 @@ export const ExpensePage = () => {
             </Box>
 
             {errorFinalizeExpense && (
-              <Typography color="error" variant="body2">
+              <FormHelperText error color="error">
                 {errorFinalizeExpense.message}
-              </Typography>
+              </FormHelperText>
             )}
           </Box>
         )}
