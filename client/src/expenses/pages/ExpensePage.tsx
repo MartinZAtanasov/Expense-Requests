@@ -70,6 +70,12 @@ export const ExpensePage = () => {
                   onSubmit={(values) => updateExpense(values)}
                   errors={formErrors}
                 />
+
+                {errorUpdateExpense && (
+                  <FormHelperText error color="error">
+                    {errorUpdateExpense.message}
+                  </FormHelperText>
+                )}
               </CardContent>
             </Card>
           </Box>
